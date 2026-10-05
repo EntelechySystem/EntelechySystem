@@ -23,27 +23,7 @@
 - **IR 规范所有权归本子包**：Math-IR 规范（六维定义、三层分离原则、D6 schema）以 ES_notebook `探索：符号计算与形式证明.md` 与归档设计文档为规范源，由本学术轨持有。工程轨（MathEngine `mathengine/ir/`）实现子集，不得擅自扩展核心定义，扩展需求回流本子包评审。
 - **M3-M4 学术轨承接**：λ-E-graph、完整证明证书、嵌套假设作用域栈不在工程轨（MathEngine M0-M2）排期，由本子包承接研究。
 
-## 工作区地图（移动端速查，详情见 WORKSPACE_GUIDE.md）
+## 项目结构（速查，详情见 WORKSPACE_GUIDE.md）
 
-### 学术轨（本项目 + 数学引擎研究）
+- 💻 本项目 · EntelechySystem → `./`
 
-- 📁 项目 · ES → `/Users/ethan/CoreFiles/ProjectsFile/EntelechySystem`
-- 📁 子包 · MathEngineResearch（数学引擎学术研究：形式方法——λ-E-graph、证明证书、证明内核层、搜索层；自然语言符号化与猜想层不在此，归 ES 核心 engine/） → `/Users/ethan/CoreFiles/ProjectsFile/EntelechySystem/EntelechySystem/MathEngineResearch`
-- 📓 笔记 · ES_notebook → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_notebook`
-- 📓 笔记 · ES_notebook：数学引擎（学术探索：探索：数学引擎根索引 + 探索：符号计算与形式证明融合专题 + 相关资源附件归档） → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_notebook/Projects/数学引擎`
-- 📁 项目 · ES_theory → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_theory`
-
-### 工程轨（数学引擎 MVP：后端 + 前端）
-
-- 📁 项目 · MathEngine（工程后端仓库） → `/Users/ethan/CoreFiles/ProjectsFile/MathEngine`
-- 📁 项目 · matheshop（前端画布宿主） → `/Users/ethan/CoreFiles/ProjectsFile/matheshop`
-- 📓 笔记 · Engs_notebook：Matheshop（统一工程笔记：前端 + 后端设计/项目/API手册/开发日志 + 工程理论桥接文档，原 MathEngine 笔记已并入） → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/Engs_notebook/Projects/Matheshop`
-
-### 其他关联
-
-- 📁 项目 · AgentsWorldSystem → `/Users/ethan/CoreFiles/ProjectsFile/AgentsWorldSystem`
-- 📁 项目 · AI → `/Users/ethan/CoreFiles/SubjectsFile/AI`
-- 📓 笔记 · 网络级联动力学模型 → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/CS_notebook/Projects/网络级联动力学模型`
-- 📁 项目 · relation-entity-component-system → `/Users/ethan/CoreFiles/ProjectsFile/relation-entity-component-system`
-- 🤖 AI Agent · agents → `/Users/ethan/.copilot/agents`
-- 🛠️ AI Skills · skills → `/Users/ethan/.copilot/skills`

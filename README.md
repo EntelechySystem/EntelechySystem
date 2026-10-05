@@ -35,6 +35,20 @@
 
 > 后续考虑将生机引擎暂时并入升级系统。
 
+## 数学引擎学术研究子包（MathEngineResearch）
+
+本仓库内含数学引擎的**学术轨**研究子包 `EntelechySystem/MathEngineResearch/`（与 Programs 平级，隔离于 `entelechy` 核心认知架构，保留日后抽离为独立仓库的能力）。它承接《融合符号计算与形式证明的交互式数学推导体系》设计文档的**学术化路线**，聚焦形式方法研究（λ-E-graph、证明证书、嵌套假设作用域栈、证明内核层、搜索层、分层数学库）；自然语言符号化与符号 AI 猜想层不在此，归 `entelechy` 核心 `engine/`。子包说明详见 [`MathEngineResearch/README.md`](EntelechySystem/MathEngineResearch/README.md)。
+
+数学引擎（ME）分**工程轨**与**学术轨**（本仓库），任何会话请先据此定位，勿混用名称与路径：
+
+| 轨道 | 代码仓库 | 笔记目录（磁盘实际名） |
+|---|---|---|
+| 学术轨·研究（本仓库） | `EntelechySystem/EntelechySystem/MathEngineResearch` | `ES_notebook/Projects/数学引擎` |
+| 工程轨·后端 | `../MathEngine` | `Engs_notebook/Projects/数学工坊`（统一工程笔记：前端+后端） |
+| 工程轨·前端 | `../matheshop` | `Engs_notebook/Projects/数学工坊`（同上） |
+
+命名消歧（易混点）：`MathEngine` = 工程后端**仓库**（非本仓库）；`数学引擎` = 跨轨**概念**，同时也是学术**笔记目录名**；`matheshop` = 前端**仓库**，其工程笔记在 **`数学工坊` 目录**（早期文档误记 `Matheshop`，磁盘无该目录）。**IR 规范所有权归本学术轨**（`ES_notebook/Projects/数学引擎/探索：符号计算与形式证明.md`），工程轨实现六维子集（D1–D4 + D5-lite + D6-lite）。完整导航与规则以各仓库根目录 `AGENTS.md` 为唯一真相源。
+
 # 使用方法
 
 ## 快速开始（推荐：uv）
