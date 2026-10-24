@@ -18,32 +18,15 @@ import sys
 
 import numpy as np
 
-
-def load_recs_classes() -> tuple[type, type]:
-    """加载 RECS 与 Relation 类。
-
-    优先从当前 Python 环境导入 `recs`，若不可用则回退到工作区同级
-    `relation-entity-component-system` 源码路径。
-
-    Returns:
-        tuple[type, type]: `(RECS, Relation)` 类对象。
-
-    Raises:
-        ModuleNotFoundError: 当无法导入 `recs` 时抛出。
-    """
-    try:
-        from recs import RECS, Relation
-
-        return RECS, Relation
-    except ModuleNotFoundError:
-        candidate = Path(__file__).resolve().parents[5] / "relation-entity-component-system"
-        if candidate.exists() and str(candidate) not in sys.path:
-            sys.path.insert(0, str(candidate))
-
-        from recs import RECS, Relation
-
-        return RECS, Relation
-
+# M0-a 拍板（2026-10-24）：`load_recs_classes()` 已上移至 `EntelechySystem/Tools/recs_loader.py`，
+# 本适配器改为调用公共加载器，回退逻辑只保留一份。
+try:
+    from ....Tools.recs_loader import load_recs_classes
+except ImportError:  # 允许以脚本方式直接加载本模块：补齐仓库根路径后按绝对导入回退
+    _PROJECT_ROOT = Path(__file__).resolve().parents[4]
+    if str(_PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(_PROJECT_ROOT))
+    from EntelechySystem.Tools.recs_loader import load_recs_classes
 
 _, Relation = load_recs_classes()
 
