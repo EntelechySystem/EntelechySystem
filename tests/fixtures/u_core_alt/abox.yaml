@@ -1,0 +1,14 @@
+# D2 ABox · 换皮检验数据（结构与 u_core_v0/abox.yaml 完全同构，仅实体与类名替换）。
+schema_version: 1
+story_id: folk_rabbit_fox_v0
+entities:
+  - {id: fox, class: Fox, facts: {location: meadow, size: medium}}
+  - {id: rabbit, class: Rabbit, facts: {location: burrow, size: small}}
+  - {id: burrow, class: Burrow, facts: {max_pass_size: small}}
+  - {id: firework, class: Firework, facts: {explosive: true, size: small}}
+events:
+  - {t: 0, type: enter, actor: rabbit, target: burrow}
+  - {t: 3, type: put_into, actor: fox, object: firework, target: burrow}
+  - {t: 5, type: ignite, actor: fox, object: firework}
+relations:
+  - {src: burrow, dst: meadow, type: part_of}

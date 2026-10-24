@@ -1,0 +1,21 @@
+# D1 TBox · 换皮检验数据（F4：与 tom_jerry_v0 同一 schema，仅换四个对应概念）。
+# 本文件的存在即换皮证明：内核代码零改动，只换数据。
+schema_version: 1
+tbox_id: folk_rabbit_fox_v0
+classes:
+  - {id: Rabbit, isa: [Agent]}
+  - {id: Fox, isa: [Agent]}
+  - {id: Burrow, isa: [PhysicalObject]}
+  - {id: Firework, isa: [PhysicalObject]}
+properties:
+  - {id: size, range: [small, medium, large]}
+  - {id: max_pass_size, range: [small, medium, large]}
+  - {id: explosive, range: [true, false]}
+  - {id: location, range: [meadow, burrow]}
+event_types:
+  - {id: enter}
+  - {id: put_into}
+  - {id: ignite}
+axioms:
+  - id: ax_small_enters_small_hole
+    horn: "can_enter(X, Y) :- isa(X, Agent), has_property(X, size, S), has_property(Y, max_pass_size, M), le(S, M)"
