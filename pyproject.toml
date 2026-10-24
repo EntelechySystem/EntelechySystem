@@ -9,12 +9,18 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pandas>=2.3.0",
     "relation-entity-component-system-kit>=0.2.0",
-    "scene-kit>=0.2.0",
+    "scene-kit>=0.6.0",
 ]
 
 [project.optional-dependencies]
 # torch 在 model_define.py 中为可选回退（无 torch 时自动退化为 NumPy 数组）
 torch = ["torch>=2.7.1"]
+# 开发依赖：U 核测试基建（M0-c 拍板 2026-10-24：现在建 tests/ + pytest 配置）
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
 
 [tool.uv.sources]
 relation-entity-component-system-kit = { path = "../relation-entity-component-system", editable = true }
