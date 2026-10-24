@@ -8,6 +8,7 @@ dependencies = [
     "numpy>=2.3.1",
     "openpyxl>=3.1.5",
     "pandas>=2.3.0",
+    "pyyaml>=6.0",
     "relation-entity-component-system-kit>=0.2.0",
     "scene-kit>=0.6.0",
 ]

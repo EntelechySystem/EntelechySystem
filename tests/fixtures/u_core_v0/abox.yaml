@@ -1,0 +1,15 @@
+# D2 ABox · V0《猫和老鼠》验收例（结构即 SS P1 标注契约 C1；总设计 §3.6 / SS 主设计 §13.4）
+# 约束：class / facts 键 / events.type 必须能在 tbox.yaml 的受控词表中找到。
+schema_version: 1
+story_id: tom_jerry_v0
+entities:
+  - {id: tom, class: Cat, facts: {location: living_room, size: medium}}
+  - {id: jerry, class: Mouse, facts: {location: hole, size: small}}
+  - {id: hole, class: Hole, facts: {max_pass_size: small}}
+  - {id: firecracker, class: Firecracker, facts: {explosive: true, size: small}}
+events:
+  - {t: 0, type: enter, actor: jerry, target: hole}
+  - {t: 3, type: put_into, actor: tom, object: firecracker, target: hole}
+  - {t: 5, type: ignite, actor: tom, object: firecracker}
+relations:
+  - {src: hole, dst: living_room, type: part_of}

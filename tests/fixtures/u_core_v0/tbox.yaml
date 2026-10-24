@@ -1,0 +1,21 @@
+# D1 TBox · V0《猫和老鼠》验收例（数据文件，不进内核代码；总设计 §3.6）
+# schema_version 必填；加载器拒绝不认识的版本（D3：迁移引擎，不迁移数据）。
+schema_version: 1
+tbox_id: tom_jerry_v0
+classes:
+  - {id: Cat, isa: [Agent]}
+  - {id: Mouse, isa: [Agent]}
+  - {id: Hole, isa: [PhysicalObject]}
+  - {id: Firecracker, isa: [PhysicalObject]}
+properties:
+  - {id: size, range: [small, medium, large]}
+  - {id: max_pass_size, range: [small, medium, large]}
+  - {id: explosive, range: [true, false]}
+  - {id: location, range: [living_room, hole]}
+event_types:
+  - {id: enter}
+  - {id: put_into}
+  - {id: ignite}
+axioms:
+  - id: ax_small_enters_small_hole
+    horn: "can_enter(X, Y) :- isa(X, Agent), has_property(X, size, S), has_property(Y, max_pass_size, M), le(S, M)"

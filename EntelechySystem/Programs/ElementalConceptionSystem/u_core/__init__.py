@@ -4,8 +4,8 @@
 本包只实现「窄腰」结构子集：节点 + compose / isa / has_property / part_of 四类边。
 
 当前进度：
-- T1（M1）：`pool.py`（K1）+ `edges.py`（K2）已落地。
-- T3（M2）：`schema.py`（D1/D2 加载与校验）待开工，是对 SS 的契约交付物。
+- T1（M1，2026-10-24 完成）：`pool.py`（K1）+ `edges.py`（K2）。
+- T3（M2，2026-10-24 完成）：`schema.py`（D1/D2 加载与校验），对 SS 的契约交付物。
 - T2（M4）：`horn.py`（K3 解释器）待开工。
 
 纪律（总设计 §3.1 / §五）：机制领域中立，剧情词只进数据文件；
@@ -14,6 +14,7 @@
 
 from EntelechySystem.Programs.ElementalConceptionSystem.u_core.edges import (
     EDGE_ATTR_DTYPES,
+    EDGE_CUSTOM_ATTR_DTYPES,
     EDGE_KINDS,
     EDGE_TABLE_NAMES,
     UEdgeStore,
@@ -23,13 +24,30 @@ from EntelechySystem.Programs.ElementalConceptionSystem.u_core.pool import (
     U_TYPES,
     UNodePool,
 )
+from EntelechySystem.Programs.ElementalConceptionSystem.u_core.schema import (
+    SUPPORTED_SCHEMA_VERSION,
+    Axiom,
+    LoadedKnowledgeBase,
+    SchemaValidationError,
+    TBox,
+    load_knowledge_base,
+    load_tbox,
+)
 
 __all__ = [
     "EDGE_ATTR_DTYPES",
+    "EDGE_CUSTOM_ATTR_DTYPES",
     "EDGE_KINDS",
     "EDGE_TABLE_NAMES",
     "NODE_ATTR_DTYPES",
+    "SUPPORTED_SCHEMA_VERSION",
+    "Axiom",
+    "LoadedKnowledgeBase",
+    "SchemaValidationError",
+    "TBox",
     "U_TYPES",
     "UEdgeStore",
     "UNodePool",
+    "load_knowledge_base",
+    "load_tbox",
 ]

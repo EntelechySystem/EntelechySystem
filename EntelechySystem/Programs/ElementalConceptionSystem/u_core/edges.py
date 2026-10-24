@@ -35,10 +35,32 @@ EDGE_TABLE_NAMES: dict[str, str] = {
 # 公共属性列（总设计 §3.4）：V0 只要求 `source` 可用，其余可空。
 EDGE_ATTR_DTYPES: dict[str, np.dtype | type] = {
     "confidence": np.float32,   # 置信度；0.0 表示未设定
-    "source": np.dtype("U32"),  # 人写 / 标注 / 导入
+    "source": np.dtype("U32"),  # 人写 / 标注 / 导入 / 派生
     "valid_from": np.int64,     # 有效期起点；0 表示未设定
     "valid_to": np.int64,       # 有效期终点；0 表示未设定
 }
+
+# 按边类的自定义属性列（RECS Relation 允许任意属性列；总设计 §3.4，2026-10-24 T3 定稿）：
+# - u_has_property.`value`：属性断言的值（字符串存边列，不建值节点旁路表）。
+# - u_compose.`role`：事件实例成分的角色（actor/object/target），用边列区分，不新建边类。
+EDGE_CUSTOM_ATTR_DTYPES: dict[str, dict[str, np.dtype]] = {
+    "has_property": {"value": np.dtype("U32")},
+    "compose": {"role": np.dtype("U16")},
+}
+
+
+def _edge_dtypes(kind: str) -> dict[str, np.dtype | type]:
+    """合并公共列与该边类自定义列，得到建表 dtype 映射。
+
+    Args:
+        kind: 边名。
+
+    Returns:
+        dict[str, np.dtype | type]: 列名到 dtype 的映射。
+    """
+    merged = dict(EDGE_ATTR_DTYPES)
+    merged.update(EDGE_CUSTOM_ATTR_DTYPES.get(kind, {}))
+    return merged
 
 _, _Relation = load_recs_classes()
 
@@ -74,7 +96,7 @@ class UEdgeStore:
             kind: _Relation(
                 name=EDGE_TABLE_NAMES[kind],
                 capacity=int(capacity),
-                attr_dtypes=dict(EDGE_ATTR_DTYPES),
+                attr_dtypes=_edge_dtypes(kind),
             )
             for kind in EDGE_KINDS
         }
@@ -141,6 +163,7 @@ class UEdgeStore:
         confidence=None,
         valid_from=None,
         valid_to=None,
+        **attrs,
     ) -> np.ndarray:
         """批量添加边；已存在的 (src, dst) 对自动跳过（幂等）。
 
@@ -152,12 +175,14 @@ class UEdgeStore:
             confidence: 置信度；标量或序列，默认 0.0（未设定）。
             valid_from: 有效期起点；标量或序列，默认 0。
             valid_to: 有效期终点；标量或序列，默认 0。
+            **attrs: 该边类的自定义列（如 has_property 的 `value`、compose 的 `role`），
+                标量或与源等长的序列。
 
         Returns:
             np.ndarray: 本次新增边在表内的行索引（int64）。
 
         Raises:
-            ValueError: 当边名非法或两端长度不一致时抛出。
+            ValueError: 当边名非法、两端长度不一致或自定义列非法时抛出。
         """
         _check_kind(kind)
         src = np.asarray(src_uids, dtype=np.int64).reshape(-1)
@@ -178,24 +203,30 @@ class UEdgeStore:
         dst_new = dst[keep]
         n = src_new.shape[0]
 
-        attrs = {
-            "source": self._column_values(source, "source", n, "人写"),
-            "confidence": self._column_values(confidence, "confidence", n, 0.0),
-            "valid_from": self._column_values(valid_from, "valid_from", n, 0),
-            "valid_to": self._column_values(valid_to, "valid_to", n, 0),
-        }
+        dtypes = _edge_dtypes(kind)
+        unknown = [name for name in attrs if name not in dtypes]
+        if unknown:
+            raise ValueError(f"边类 {kind} 不存在自定义列 {unknown}；可用列：{sorted(dtypes)}。")
+        attrs = {**attrs}
+        attrs["source"] = self._column_values(source, dtypes["source"], n, "人写")
+        attrs["confidence"] = self._column_values(confidence, dtypes["confidence"], n, 0.0)
+        attrs["valid_from"] = self._column_values(valid_from, dtypes["valid_from"], n, 0)
+        attrs["valid_to"] = self._column_values(valid_to, dtypes["valid_to"], n, 0)
+        for column in dtypes:
+            if column not in attrs:
+                attrs[column] = np.full(n, "" if dtypes[column].kind == "U" else 0, dtype=dtypes[column])
         added = np.asarray(self.relation(kind).add(src_new, dst_new, **attrs), dtype=np.int64)
         for offset, row in enumerate(added):
             index[(int(src_new[offset]), int(dst_new[offset]))] = int(row)
         return added
 
     @staticmethod
-    def _column_values(values, column: str, n: int, default):
+    def _column_values(values, dtype, n: int, default):
         """把标量或序列规范化为边属性列。
 
         Args:
             values: 标量、序列或 None。
-            column: 列名（用于取 dtype）。
+            dtype: 目标列 dtype。
             n: 目标长度。
             default: values 为 None 时的填充值。
 
@@ -205,14 +236,13 @@ class UEdgeStore:
         Raises:
             ValueError: 当序列长度不一致时抛出。
         """
-        dtype = EDGE_ATTR_DTYPES[column]
         if values is None:
             return np.full(n, default, dtype=dtype)
         if np.isscalar(values) and not isinstance(values, (list, tuple, np.ndarray)):
             return np.full(n, values, dtype=dtype)
         arr = np.asarray(values, dtype=dtype)
         if arr.shape[0] != n:
-            raise ValueError(f"边属性列 {column} 长度不一致：期望 {n}，实际 {arr.shape[0]}。")
+            raise ValueError(f"边属性列长度不一致：期望 {n}，实际 {arr.shape[0]}。")
         return arr
 
     def remove_edges(self, kind: str, src_uids, dst_uids) -> int:
