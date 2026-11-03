@@ -13,9 +13,10 @@
   - ES_theory → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_theory`
   - 网络级联动力学模型 → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/CS_notebook/Projects/网络级联动力学模型`
 - **依赖（同联合体成员，可直接改；默认改不改见 UHW AGENTS.md §0 · 4.5）**：
-  - AgentsWorldSystem → `/Users/ethan/CoreFiles/ProjectsFile/AgentsWorldSystem`
   - AI → `/Users/ethan/CoreFiles/SubjectsFile/AI`
   - relation-entity-component-system → `/Users/ethan/CoreFiles/ProjectsFile/relation-entity-component-system`
+- **内建模块（在本仓内，非兄弟根）**：
+  - `modules/agents-world-system/` —— 多智能体世界系统（AWS，原独立仓 `AgentsWorldSystem`，2026-11-03 经 `git subtree` 并入）。**它有自己的一份 `AGENTS.md`，在该目录内干活以那份为准**；其 remote 仍指向 `EntelechySystem/AgentsWorldSystem`，可双向推送。
 - **禁止写入**：任何未在本节列出的兄弟根；禁止按文档正文出现频次推断归属。
 - **归属判据**：笔记项目的工程仓库以其 `_docs-mirror/<仓库名>/` 目录名为准，远程一律取 `git config --get remote.origin.url`（UHW 唯一总设计 §9.16）。
 
@@ -32,6 +33,8 @@
 
 ## 禁止与易踩坑
 
+- **内建模块不要独立成仓改动**：`modules/agents-world-system/` 已并入本仓，改动在本仓提交；如需回推独立仓，用 `git subtree push --prefix=modules/agents-world-system github_ssh dev`，不要在该目录内另建 Git 仓库或修改其 `.git`。
+- **模块内的 `pyproject.toml` 不参与本包构建**：AWS 仍是独立可分发包（`agentsworldsystem`），本仓只在 `[project.optional-dependencies].world` 声明其运行时依赖。不要把它的源码 import 进 `entelechy` 核心包。
 - **MathEngineResearch 已迁出独立**：学术轨研究子包（形式方法：λ-E-graph、证明证书、证明内核层、搜索层）已于 2026-10-21 迁至独立仓库 `ProjectsFile/MathEngineResearch`。禁止把该仓库的研究代码与 `entelechy` 核心包互相 import。
 - **自然语言符号化与猜想层不进 MathEngineResearch**：自然语言符号化（12 节）与符号 AI 猜想层（14.3 节猜想层、15.3 节）归 ES 核心认知架构（`engine/` 内），不在 MathEngineResearch 仓库。MathEngineResearch 只做形式方法研究。
 - **IR 规范所有权归学术轨**：Math-IR 规范（六维定义、三层分离原则、D6 schema）以 Math_notebook `探索：符号计算与形式证明.md` 与归档设计文档为规范源，由学术轨（MathEngineResearch 仓库）持有。工程轨（MathEngine `mathengine/ir/`）实现子集，不得擅自扩展核心定义，扩展需求回流学术轨评审。
@@ -40,6 +43,7 @@
 ## 项目结构（速查，详情见 WORKSPACE_GUIDE.md）
 
 - 💻 本项目 · EntelechySystem → `./`
+- 📦 内建模块 · 多智能体世界系统（AWS） → `modules/agents-world-system/`
 
 ## 1. 项目定位
 

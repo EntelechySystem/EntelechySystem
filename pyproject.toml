@@ -18,10 +18,15 @@ dependencies = [
 torch = ["torch>=2.7.1"]
 # 开发依赖：U 核测试基建（M0-c 拍板 2026-10-24：现在建 tests/ + pytest 配置）
 dev = ["pytest>=8.0"]
+# AWS 世界系统模块（多智能体仿真：pettingzoo + pygame）
+# 源码已并入 modules/agents-world-system/，但仍是独立可分发包
+world = ["pettingzoo>=1.25.0", "pygame>=2.6.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+# modules/ 下各成员自带测试，不纳入本包测试收集
+norecursedirs = ["modules"]
 
 [tool.uv.sources]
 relation-entity-component-system-kit = { path = "../relation-entity-component-system", editable = true }
