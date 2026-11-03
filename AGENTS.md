@@ -1,9 +1,7 @@
-# ES 项目指令（canonical）
+# EntelechySystem 项目指令（canonical）
 
-<!-- aoc:agents-skeleton 请补充本项目专有规则后删除本行 -->
-
-> 本文件是本项目 AI 指令的唯一正文源；CLAUDE.md、.github/copilot-instructions.md 为薄转发壳。
-> 详细多根工作区导航见同目录 WORKSPACE_GUIDE.md。
+> 本文件是本项目 AI 指令的唯一正文源；`CLAUDE.md`、`.github/copilot-instructions.md` 为薄转发壳。
+> 详细多根工作区导航见同目录 `WORKSPACE_GUIDE.md`。
 
 ## 身份与写边界（本文件适用范围）
 
@@ -14,7 +12,7 @@
   - ES_notebook → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_notebook`
   - ES_theory → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/ES_theory`
   - 网络级联动力学模型 → `/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/CS_notebook/Projects/网络级联动力学模型`
-- **只读依赖（挂载但不可写）**：
+- **依赖（同联合体成员，可直接改；默认改不改见 UHW AGENTS.md §0 · 4.5）**：
   - AgentsWorldSystem → `/Users/ethan/CoreFiles/ProjectsFile/AgentsWorldSystem`
   - AI → `/Users/ethan/CoreFiles/SubjectsFile/AI`
   - relation-entity-component-system → `/Users/ethan/CoreFiles/ProjectsFile/relation-entity-component-system`
@@ -43,3 +41,58 @@
 
 - 💻 本项目 · EntelechySystem → `./`
 
+## 1. 项目定位
+
+- 项目名称：`EntelechySystem (ES)`。
+- 目标方向：通用人工智能相关的多子系统探索与工程实现。
+- 主要代码目录：
+  - `EntelechySystem/`：Python 主体代码（源码包根，导入路径 `EntelechySystem.*`）。ES 顶层只用 Python 单一语言栈，**不使用语言后缀目录**。
+  - `workstage/`：运行阶段相关的配置、模型与环境数据。
+  - `attachment/`、`draft/`、`library/`：资料与草稿内容，默认不随意改动。
+
+## 2. 技术与环境约束
+
+- Python 版本：`>=3.12`（以 `pyproject.toml` 为准）。
+- 依赖管理优先参考：`pyproject.toml`，并兼容 `requirements.txt`。
+- 在未被明确要求时，不升级大版本依赖，不修改锁定文件策略。
+
+## 3. 代码变更原则
+
+- 只改与任务直接相关的文件，避免牵连式重构。
+- 优先修复根因，不做表层绕过。
+- 保持与现有代码风格一致：命名、缩进、目录结构、模块边界。
+- 未明确要求时，不引入额外框架，不新增复杂抽象层。
+
+## 4. Python 编码规范
+
+- 新增或修改的 Python 代码应包含类型标注。
+- 每个类、函数、方法、关键变量（必要时）补充中文文档注释。
+- 文档注释使用 Google 风格，优先包含：
+  - `Args:`
+  - `Returns:`
+  - `Raises:`（如适用）
+  - `Examples:`（如适用）
+- 避免一字母变量名（循环索引等极短局部变量除外）。
+
+## 5. 文档与说明
+
+- 默认使用中文输出说明（专有名词可保留英文）。
+- 涉及路径、命令与运行方式时，给出可直接执行的最小步骤。
+- 若任务涉及实验脚本，说明输入、输出与复现实验的关键命令。
+
+## 6. 验证策略
+
+- 优先运行与改动最相关的最小验证（如单文件、单模块）。
+- 若仓库暂无完善测试，不虚构测试结果；需明确说明“未执行/无法执行”的原因。
+- 不修复与当前任务无关的失败项，但可在结果中简要提示。
+
+## 7. 禁止事项
+
+- 不泄露密钥、令牌、隐私路径等敏感信息。
+- 不在未经要求的情况下大规模格式化全仓库。
+- 不随意改动 `Resource/`、历史记录、笔记类资料文件。
+
+## 8. 任务沟通偏好
+
+- 先给执行计划，再实施变更，再汇报结果。
+- 汇报中包含：改了什么、在哪些文件、如何验证、后续建议。
