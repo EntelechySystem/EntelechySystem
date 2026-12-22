@@ -8,7 +8,7 @@
    理由：节点若在 md 与 db 各存一份即为双真相源，手改 md 后忘跑同步就永久漂移。
 
 2. **数据库放笔记区**，与「妈妈日记」同处（主任指定）：
-   `<笔记区>/Projects/生机系统/experiments/EXP_040_词典分解概念网/db/conceptnet.db`
+   `<笔记区>/Projects/生机系统/explore/EXP_040_词典分解概念网/db/conceptnet.db`
 
 3. **journal_mode=DELETE**，不用 WAL。因为该库在 iCloud 目录下，
    WAL 会产生 `-wal` / `-shm` 侧车文件，iCloud 只同步一半即损坏。
@@ -47,7 +47,7 @@ DEFAULT_VAULT = Path(
 #: 数据库所在目录（笔记区实验文件夹下的 db/）。
 DEFAULT_DB = Path(
     "/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/"
-    "ES_notebook/Projects/生机系统/experiments/EXP_040_词典分解概念网/db/conceptnet.db"
+    "ES_notebook/Projects/生机系统/explore/EXP_040_词典分解概念网/db/conceptnet.db"
 )
 
 #: 节点目录（相对 vault 根）。
@@ -61,13 +61,13 @@ ALLOWED_DIRS = {"nodes", "input", "output", "know"}
 #: 待补目录。**已移出 vault**，改在笔记区实验文件夹下（大脑里不能放"欠的债"清单）。
 DEFAULT_PENDING = Path(
     "/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/"
-    "ES_notebook/Projects/生机系统/experiments/EXP_040_词典分解概念网/待补"
+    "ES_notebook/Projects/生机系统/explore/EXP_040_词典分解概念网/待补"
 )
 
 #: 建库说明与规范已移出 vault，此目录仅作历史留底。
 DEFAULT_ARCHIVE_NOTE = (
     "/Users/ethan/Library/Mobile Documents/iCloud~md~obsidian/Documents/"
-    "ES_notebook/Projects/生机系统/experiments/EXP_040_词典分解概念网/规范/vault原内容"
+    "ES_notebook/Projects/生机系统/explore/EXP_040_词典分解概念网/规范/vault原内容"
 )
 
 

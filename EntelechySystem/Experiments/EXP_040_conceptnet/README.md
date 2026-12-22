@@ -1,8 +1,10 @@
-# EXP_040 · ConceptNet 手工概念网实验（工程侧）
+# EXP_040 · ConceptNet 手工概念网探索（工程侧）
 
-> **性质**：本目录只放**脚本**。节点本身不在这里。
-> 节点在 iCloud vault `ES_ConceptNet_20261106_010`（那个 vault 相当于「宝宝的大脑」）。
-> 实验计划、会议记录、流水账在笔记区 `ES_notebook/Projects/生机系统/experiments/EXP_040_词典分解概念网/`。
+> **性质**：本项是 `explore/` 下的**探索项**，不是 `experiments/` 下的实验。
+> 无预设流程、无固定终点、产物是长期资产。编号 `EXP_040` 保留不变。
+>
+> **本目录只放脚本。** 节点在 iCloud vault `ES_ConceptNet_20261106_010`（相当于「宝宝的大脑」）。
+> 计划、会议记录、流水账在笔记区 `ES_notebook/Projects/生机系统/explore/EXP_040_词典分解概念网/`。
 
 ## 三方分离
 
@@ -62,4 +64,4 @@ python -m EntelechySystem.Experiments.EXP_040_conceptnet.scripts.cn_db report
 | **闭合率** | (节点数 − 孤儿数) / 节点数 | 网的自洽程度 |
 | 边均节点 | 边数 / 节点数 | 平均每个节点连了几条 |
 
-**未解析目标数**是本实验最关键的指标——它直接量化「还有多少东西没被解释」。
+**未解析目标数**是本项最关键的指标——它直接量化「还有多少东西没被解释」。
